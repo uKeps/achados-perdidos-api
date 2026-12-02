@@ -69,27 +69,3 @@ Firebase. Os usuários são criados no console, em Authentication > Usuários.
 
 Aprovar uma reivindicação marca o item como `devolvido` e recusa as outras pendentes, tudo numa
 única transação.
-
-## Estrutura
-
-```
-src/
-├── config/        # conexão com o Postgres e com o Firebase
-├── middlewares/   # exigirLogin, permissoes, validacoes e tratarErros
-├── models/        # só SQL: falam com o banco, não conhecem req/res
-├── controllers/   # só pedem ao model e devolvem a resposta
-├── routes/        # ligam cada URL aos middlewares e ao controller
-├── utils/         # criar e abrir o JWT (biblioteca jose)
-├── app.js         # monta o Express: rotas públicas, exigirLogin, rotas protegidas
-└── server.js      # sobe o servidor
-```
-
-Uma requisição percorre: `exigirLogin` → middlewares de permissão → validação → controller →
-model → banco. Se qualquer middleware barrar, o controller nem é chamado.
-
-## Contribuindo
-
-- Formate antes de commitar: `npm run format`.
-- Mensagens de commit em português, explicando o que foi feito e por quê.
-- O `ROADMAP.md` é o único lugar para o que está em andamento, o que vem depois e os débitos
-  conhecidos. Atualize no mesmo commit do trabalho.
