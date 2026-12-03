@@ -17,13 +17,12 @@
 
 <!-- Problemas conhecidos que estamos aceitando. Nunca apagar em silêncio: resolver ou mover para Concluído. -->
 
-| ID  | Problema                                                                                    | Risco se ignorar                                   | Ideia de correção                               |
-| --- | ------------------------------------------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------- |
-| D1  | `GET /itens` não tem paginação                                                              | Resposta cresce com cada item já cadastrado        | Parâmetros `limite`/`pagina` na query           |
-| D2  | Nosso JWT não pode ser revogado antes de expirar (1h)                                       | Um token vazado funciona até expirar               | Expiração curta + refresh token, se preciso     |
-| D3  | Sem limite de requisições no login e nas reivindicações                                     | Alguém pode criar várias contas e chutar o segredo | `express-rate-limit` nessas rotas               |
-| D4  | Sem testes automáticos (removidos por decisão do grupo)                                     | Uma mudança pode quebrar uma rota sem ninguém ver  | Rodar a coleção de requisições antes de cada PR |
-| D5  | `encontrado_em` sai como `2026-11-29T03:00:00.000Z` (o `pg` converte DATE em data com fuso) | Confunde quem lê a resposta na demonstração        | Selecionar `encontrado_em::text` no model       |
+| ID  | Problema                                                | Risco se ignorar                                   | Ideia de correção                               |
+| --- | ------------------------------------------------------- | -------------------------------------------------- | ----------------------------------------------- |
+| D1  | `GET /itens` não tem paginação                          | Resposta cresce com cada item já cadastrado        | Parâmetros `limite`/`pagina` na query           |
+| D2  | Nosso JWT não pode ser revogado antes de expirar (1h)   | Um token vazado funciona até expirar               | Expiração curta + refresh token, se preciso     |
+| D3  | Sem limite de requisições no login e nas reivindicações | Alguém pode criar várias contas e chutar o segredo | `express-rate-limit` nessas rotas               |
+| D4  | Sem testes automáticos (removidos por decisão do grupo) | Uma mudança pode quebrar uma rota sem ninguém ver  | Rodar a coleção de requisições antes de cada PR |
 
 ## Decisões pendentes
 
@@ -41,6 +40,8 @@ Nenhuma no momento.
 
 <!-- Últimos ~10, mais novo primeiro, cada um com seu PR/commit. Os antigos: apagar; o git guarda. -->
 
+- 2026-12-03 — Cadastro de usuário: `POST /auth/cadastro` (cria a conta no Firebase, igual ao projeto do professor) e botão "Criar conta" na tela
+- 2026-12-03 — D5 resolvido: `encontrado_em` sai como `2026-11-29` (`encontrado_em::text` no model)
 - 2026-12-02 — API no ar na VPS (`/opt/achados`, docker compose com Postgres próprio, HTTPS pelo Traefik): https://achados.planeit.app (reserva: https://achados.187.41.127.225.sslip.io)
 - 2026-12-02 — Reivindicação ganhou o campo `contato` (opcional), para quem achou conseguir falar com o dono
 - 2026-12-01 — Alinhado ao projeto da aula: login pelo SDK `firebase`, JWT com `jose` e CORS liberado (`cors`)

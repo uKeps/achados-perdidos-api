@@ -8,6 +8,9 @@ Stack: Node.js, Express 5, PostgreSQL (Docker), Firebase Authentication, JWT.
 
 ## Como funciona a autenticação
 
+0. Quem ainda não tem conta usa `POST /auth/cadastro` com `{ "email": "...", "senha": "..." }`. A
+   API cria a conta no **Firebase**, salva o usuário na tabela `usuarios` e já devolve o token. A
+   senha fica só no Firebase: o nosso banco nunca guarda senha.
 1. `POST /auth/login` com `{ "email": "...", "senha": "..." }`.
 2. A API pergunta ao **Firebase** se o email e a senha estão certos. Se estiverem, devolve **o
    nosso JWT** (válido por 1 hora). No primeiro login o usuário é salvo na tabela `usuarios`.
@@ -50,12 +53,15 @@ O `db/init.sql` só roda quando o banco é criado pela primeira vez. Se ele muda
 Para ver as tabelas: `docker compose exec db psql -U app -d achados_perdidos -c '\dt'`.
 
 A `FIREBASE_API_KEY` é a **Chave de API da Web**, em Configurações do projeto no console do
-Firebase. Os usuários são criados no console, em Authentication > Usuários.
+Firebase. As contas são criadas pela tela (botão "Criar conta") ou pelo `POST /auth/cadastro`.
+Para isso funcionar, o login por **E-mail/senha** precisa estar ativado no console, em
+Authentication > Método de login.
 
 ## Rotas
 
 | Método | Caminho                     | Quem                          | O quê                                                          |
 | ------ | --------------------------- | ----------------------------- | -------------------------------------------------------------- |
+| POST   | `/auth/cadastro`            | qualquer um                   | `{ email, senha }` → `{ token }` (cria a conta)                |
 | POST   | `/auth/login`               | qualquer um                   | `{ email, senha }` → `{ token }`                               |
 | GET    | `/itens?status=aberto`      | logado                        | Lista itens (`status` opcional: `aberto`/`devolvido`)          |
 | GET    | `/itens/:id`                | logado                        | Um item (nunca mostra o detalhe secreto)                       |
