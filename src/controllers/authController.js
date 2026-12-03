@@ -9,7 +9,7 @@ export async function login(req, res) {
     return res.status(400).json({ erro: 'email e senha são obrigatórios' });
   }
 
-  // Quem confere o email e a senha é o Firebase (autenticação externa).
+  // >> LOGIN: quem confere o email e a senha é o Firebase (autenticação externa).
   let usuarioFirebase;
   try {
     const credencial = await signInWithEmailAndPassword(firebaseAuth, dados.email, dados.senha);
@@ -18,8 +18,10 @@ export async function login(req, res) {
     return res.status(401).json({ erro: 'Email ou senha inválidos' });
   }
 
+  // >> SALVA NO BANCO: senha certa, então o usuário vai pra tabela usuarios.
   await usuarioModel.salvar(usuarioFirebase.uid, usuarioFirebase.email);
 
+  // >> TOKEN: aqui nasce o nosso JWT, que o front manda em todas as outras requisições.
   const token = await criarToken(usuarioFirebase.uid, usuarioFirebase.email);
   res.json({ token });
 }
@@ -30,7 +32,7 @@ export async function cadastrar(req, res) {
     return res.status(400).json({ erro: 'email e senha são obrigatórios' });
   }
 
-  // Quem cria a conta e guarda a senha é o Firebase. A senha nunca passa pelo nosso banco.
+  // >> CADASTRO: quem cria a conta e guarda a senha é o Firebase, nunca o nosso banco.
   let usuarioFirebase;
   try {
     const credencial = await createUserWithEmailAndPassword(firebaseAuth, dados.email, dados.senha);

@@ -1,6 +1,6 @@
 import { pool } from '../config/db.js';
 
-// detalhe_secreto nunca entra aqui: só quem achou o item conhece.
+// >> DETALHE SECRETO: detalhe_secreto nunca entra aqui, só quem achou o item conhece.
 // O ::text faz a data sair como 2026-11-29. Sem ele, o pg transforma em data com fuso horário.
 const COLUNAS_PUBLICAS =
   'id, dono_uid, titulo, descricao, local, encontrado_em::text AS encontrado_em, status, criado_em';
@@ -31,6 +31,7 @@ export async function buscarCompleto(id) {
   return resultado.rows[0];
 }
 
+// >> SALVA NO BANCO: é aqui que o POST /itens grava. O dono_uid vem do token, não do corpo.
 export async function criar(dados, donoUid) {
   const resultado = await pool.query(
     `INSERT INTO itens (titulo, descricao, detalhe_secreto, local, encontrado_em, dono_uid)

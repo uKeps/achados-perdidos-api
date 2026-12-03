@@ -1,3 +1,4 @@
+// >> VALIDAÇÃO: se faltar campo obrigatório, para aqui com 400 e nem chega no controller.
 export function validarItem(req, res, next) {
   const dados = req.body || {};
   if (!dados.titulo || !dados.detalheSecreto || !dados.local) {
