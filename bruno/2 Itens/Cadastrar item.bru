@@ -1,0 +1,34 @@
+meta {
+  name: Cadastrar item
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/itens
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "titulo": "Garrafa azul",
+    "descricao": "Garrafa térmica de 500ml",
+    "detalheSecreto": "adesivo de gato no fundo",
+    "local": "Biblioteca, 2º andar",
+    "encontradoEm": "2026-12-03"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  // Guarda o id do item novo para as próximas requisições ({{itemId}}).
+  bru.setVar("itemId", res.body.id);
+}

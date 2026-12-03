@@ -1,0 +1,25 @@
+meta {
+  name: Item sem título (400)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/itens
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "descricao": "faltou o título, o detalhe secreto e o local"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

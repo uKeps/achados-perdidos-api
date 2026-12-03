@@ -1,0 +1,28 @@
+meta {
+  name: Editar item
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/itens/{{itemId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "titulo": "Garrafa azul (tampa preta)",
+    "descricao": "Garrafa térmica de 500ml",
+    "detalheSecreto": "adesivo de gato no fundo",
+    "local": "Biblioteca, 2º andar"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Achados e Perdidos",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

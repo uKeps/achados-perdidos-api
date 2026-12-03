@@ -1,0 +1,23 @@
+meta {
+  name: Listar só os abertos
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/itens?status=aberto
+  body: none
+  auth: bearer
+}
+
+params:query {
+  status: aberto
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

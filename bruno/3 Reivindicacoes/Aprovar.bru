@@ -1,0 +1,25 @@
+meta {
+  name: Aprovar (quem achou)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/reivindicacoes/{{reivindicacaoId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "aprovada"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

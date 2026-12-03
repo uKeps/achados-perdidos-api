@@ -1,0 +1,19 @@
+meta {
+  name: Apagar item
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/itens/{{itemId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 204
+}

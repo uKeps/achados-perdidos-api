@@ -1,0 +1,19 @@
+meta {
+  name: Token inválido (401)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/itens
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token-inventado
+}
+
+assert {
+  res.status: eq 401
+}

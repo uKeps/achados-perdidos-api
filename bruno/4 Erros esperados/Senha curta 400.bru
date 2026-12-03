@@ -1,0 +1,22 @@
+meta {
+  name: Criar conta com senha curta (400)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/cadastro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "nova-conta@exemplo.com",
+    "senha": "123"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

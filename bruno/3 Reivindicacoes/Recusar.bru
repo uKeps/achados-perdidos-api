@@ -1,0 +1,25 @@
+meta {
+  name: Recusar (quem achou)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/reivindicacoes/{{reivindicacaoId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "status": "recusada"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

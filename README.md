@@ -75,3 +75,18 @@ Authentication > Método de login.
 
 Aprovar uma reivindicação marca o item como `devolvido` e recusa as outras pendentes, tudo numa
 única transação.
+
+## Testar no Bruno
+
+A pasta `bruno/` é uma coleção pronta. No Bruno: **Open Collection** → escolha a pasta `bruno/` →
+no canto de cima à direita, escolha o ambiente **VPS** (https://achados.planeit.app) ou **Local**
+(http://localhost:3000).
+
+1. Em `1 Conta/Login`, troque o email e a senha no corpo e envie. O token fica guardado sozinho.
+2. `2 Itens/Cadastrar item` guarda o id do item novo. Buscar, Editar e Apagar usam esse id.
+3. Para reivindicar, entre com **outra conta** (quem achou não pode reivindicar o próprio item) e
+   envie `3 Reivindicacoes/Reivindicar item`.
+4. Entre de novo com a conta de quem achou para ver as reivindicações e aprovar ou recusar.
+5. `4 Erros esperados` mostra a API recusando: sem token (401), dado faltando (400) etc.
+
+`Criar conta` cria uma conta de verdade no Firebase. Troque o email antes de enviar.

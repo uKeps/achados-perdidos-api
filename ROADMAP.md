@@ -5,7 +5,7 @@
 <!-- Em andamento. No máximo 3. Cada um cita sua branch/PR quando tiver. -->
 
 - [ ] N2 — Ensaio completo da apresentação (quinta 03/12, 19h, no PC da faculdade) — próximo
-      passo: testar todas as rotas no Bruno
+      passo: testar todas as rotas no Bruno (coleção pronta em `bruno/`, passo a passo no README)
 
 ## Próximos
 

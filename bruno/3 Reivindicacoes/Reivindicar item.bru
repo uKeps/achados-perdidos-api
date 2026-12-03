@@ -1,0 +1,31 @@
+meta {
+  name: Reivindicar item (outra conta)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/itens/{{itemId}}/reivindicacoes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "resposta": "Tem um adesivo de gato embaixo",
+    "contato": "WhatsApp (51) 99999-0000"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  // Guarda o id da reivindicação para aprovar ou recusar ({{reivindicacaoId}}).
+  bru.setVar("reivindicacaoId", res.body.id);
+}
