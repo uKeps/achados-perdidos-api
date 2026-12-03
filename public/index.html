@@ -4,55 +4,76 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Achados e Perdidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1><img src="logo.png" alt="Achados e Perdidos" width="150" /></h1>
+    <header class="topo">
+      <img src="logo.png" alt="Achados e Perdidos" width="96" />
+      <p>Perdeu ou achou algo no campus? É aqui.</p>
+    </header>
+
     <p id="mensagem"></p>
 
-    <section id="tela-login">
+    <section id="tela-login" class="painel login">
       <h2>Entrar ou criar conta</h2>
+      <p class="dica">Ainda não tem conta? Digite email e senha e clique em "Criar conta".</p>
       <form id="form-login">
         <input type="email" id="email" placeholder="Email" required />
         <input type="password" id="senha" placeholder="Senha (mínimo 6 caracteres)" required />
-        <button type="submit">Entrar</button>
+        <button type="submit" class="principal">Entrar</button>
         <button type="button" id="botao-cadastrar">Criar conta</button>
       </form>
     </section>
 
     <section id="tela-app" hidden>
-      <p>
-        Logado como <strong id="usuario-logado"></strong>
-        <button id="botao-atualizar">Atualizar</button>
-        <button id="botao-sair">Sair</button>
-      </p>
-
-      <h2>Cadastrar item achado</h2>
-      <form id="form-item">
-        <input id="titulo" placeholder="Título" required />
-        <input id="descricao" placeholder="Descrição" />
-        <input id="detalheSecreto" placeholder="Detalhe secreto (só você vê)" required />
-        <input id="local" placeholder="Onde achou" required />
-        <input type="date" id="encontradoEm" />
-        <button type="submit">Cadastrar</button>
-      </form>
-
-      <h2>Itens</h2>
-      <select id="filtro-status">
-        <option value="">Todos</option>
-        <option value="aberto">Abertos</option>
-        <option value="devolvido">Devolvidos</option>
-      </select>
-      <div id="lista-itens"></div>
-
-      <div id="painel-reivindicacoes" hidden>
-        <h2>Reivindicações do item</h2>
-        <p>Detalhe secreto: <strong id="detalhe-secreto"></strong></p>
-        <div id="lista-reivindicacoes"></div>
+      <div class="barra">
+        <span>Logado como <strong id="usuario-logado"></strong></span>
+        <span>
+          <button id="botao-atualizar">Atualizar</button>
+          <button id="botao-sair">Sair</button>
+        </span>
       </div>
 
-      <h2>Minhas reivindicações</h2>
-      <div id="minhas-reivindicacoes"></div>
+      <div class="colunas">
+        <aside class="painel">
+          <h2>Achei um item</h2>
+          <form id="form-item">
+            <input id="titulo" placeholder="Título (ex.: Garrafa azul)" required />
+            <input id="descricao" placeholder="Descrição" />
+            <input id="detalheSecreto" placeholder="Detalhe secreto (só você vê)" required />
+            <input id="local" placeholder="Onde achou" required />
+            <input type="date" id="encontradoEm" />
+            <button type="submit" class="principal">Cadastrar</button>
+          </form>
+        </aside>
+
+        <div>
+          <div class="titulo-lista">
+            <h2>Itens achados</h2>
+            <select id="filtro-status">
+              <option value="">Todos</option>
+              <option value="aberto">Abertos</option>
+              <option value="devolvido">Devolvidos</option>
+            </select>
+          </div>
+          <div id="lista-itens" class="grade"></div>
+
+          <div id="painel-reivindicacoes" class="painel destaque" hidden>
+            <h2>Reivindicações do item</h2>
+            <p>Detalhe secreto: <strong id="detalhe-secreto"></strong></p>
+            <div id="lista-reivindicacoes"></div>
+          </div>
+
+          <h2>Minhas reivindicações</h2>
+          <div id="minhas-reivindicacoes"></div>
+        </div>
+      </div>
     </section>
 
     <script src="script.js"></script>
