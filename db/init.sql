@@ -10,6 +10,7 @@ CREATE TABLE itens (
   dono_uid TEXT NOT NULL REFERENCES usuarios (uid),
   titulo TEXT NOT NULL,
   descricao TEXT,
+  -- >> DETALHE SECRETO: guardado aqui. As consultas públicas nunca selecionam essa coluna.
   detalhe_secreto TEXT NOT NULL,
   local TEXT NOT NULL,
   encontrado_em DATE NOT NULL DEFAULT CURRENT_DATE,
@@ -25,5 +26,6 @@ CREATE TABLE reivindicacoes (
   contato TEXT,
   status TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovada', 'recusada')),
   criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
+  -- >> BANCO: a mesma pessoa não reivindica o mesmo item duas vezes (o tratarErros devolve 409).
   UNIQUE (item_id, reivindicante_uid)
 );

@@ -7,7 +7,8 @@ export async function buscarPorUid(uid) {
   return resultado.rows[0];
 }
 
-// Cria o usuário no primeiro login. Se ele já existe, só atualiza o email (o admin não muda).
+// >> SALVA NO BANCO: cria o usuário no primeiro login. Se ele já existe, só atualiza o email.
+// >> ADMIN: o ON CONFLICT nunca mexe no admin, então ninguém vira admin pela API.
 export async function salvar(uid, email) {
   await pool.query(
     `INSERT INTO usuarios (uid, email) VALUES ($1, $2)

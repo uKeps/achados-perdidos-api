@@ -1,5 +1,6 @@
 import { pool } from '../config/db.js';
 
+// >> SALVA NO BANCO: é aqui que o POST /itens/:id/reivindicacoes grava.
 export async function criar(itemId, uid, resposta, contato) {
   const resultado = await pool.query(
     `INSERT INTO reivindicacoes (item_id, reivindicante_uid, resposta, contato)
@@ -45,7 +46,7 @@ export async function buscarComDono(id) {
   return resultado.rows[0];
 }
 
-// Aprovar mexe em duas tabelas, então roda numa transação: ou salva tudo, ou nada.
+// >> TRANSAÇÃO: aprovar mexe em duas tabelas, então ou salva tudo, ou nada.
 export async function decidir(reivindicacao, status) {
   const client = await pool.connect();
   try {
@@ -67,6 +68,7 @@ export async function decidir(reivindicacao, status) {
 
     await client.query('COMMIT');
   } catch (erro) {
+    // >> TRANSAÇÃO: deu erro no meio, desfaz tudo que rodou depois do BEGIN.
     await client.query('ROLLBACK');
     throw erro;
   } finally {

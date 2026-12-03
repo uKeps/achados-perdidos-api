@@ -13,6 +13,7 @@ export async function criar(req, res) {
   res.status(201).json(reivindicacao);
 }
 
+// >> DETALHE SECRETO: único lugar que devolve o segredo, junto com as respostas pra comparar.
 export async function listarDoItem(req, res) {
   const reivindicacoes = await reivindicacaoModel.listarPorItem(req.item.id);
   res.json({ detalheSecreto: req.item.detalhe_secreto, reivindicacoes });

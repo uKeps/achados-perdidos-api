@@ -1,3 +1,4 @@
+// >> ERROS: transforma erro do Postgres em resposta HTTP (400, 409 ou 500).
 // O Express só reconhece um tratador de erros se ele tiver os 4 parâmetros.
 export function tratarErros(erro, req, res, next) {
   // Erros do Postgres que começam com 22 são dado inválido, ex.: id "abc" onde esperava número.
