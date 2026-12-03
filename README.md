@@ -41,7 +41,7 @@ cp .env.example .env        # preencha FIREBASE_API_KEY e JWT_SECRET
 docker compose up -d        # Postgres na porta 5433, tabelas criadas pelo db/init.sql
 npm install
 npm run seed                # cadastra o admin (edite o UID em db/seed.sql antes)
-npm run dev                 # http://localhost:3000
+npm run dev                 # API e tela em http://localhost:3000
 ```
 
 O `db/init.sql` só roda quando o banco é criado pela primeira vez. Se ele mudar, recrie o banco

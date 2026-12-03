@@ -1,5 +1,6 @@
-// Endereço da API. Se ela estiver em outro lugar, troco aqui
-const API = 'http://localhost:3000';
+// A página é servida pela própria API (pasta public/), então as chamadas vão para o mesmo
+// endereço onde ela foi aberta: localhost:3000 ou achados.planeit.app.
+const API = '';
 
 // O token fica guardado só nessa aba. Assim dá para abrir outra aba e entrar com outra conta.
 let token = sessionStorage.getItem('token');

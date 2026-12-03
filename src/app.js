@@ -12,6 +12,9 @@ export const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Entrega a página do front-end (pasta public/). Fica antes do exigirLogin para abrir sem token.
+app.use(express.static('public'));
+
 app.use('/auth', authRoutes);
 
 // Toda rota abaixo desta linha exige um JWT válido.
