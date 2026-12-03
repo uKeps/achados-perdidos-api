@@ -65,17 +65,26 @@ function valorDoCampo(id) {
 
 // ---------- Login ----------
 
-document.getElementById('form-login').addEventListener('submit', async (evento) => {
-  evento.preventDefault();
+// Login e cadastro funcionam igual: mandam email e senha e recebem o nosso token.
+async function entrar(caminho, textoDeSucesso) {
   const email = valorDoCampo('email');
-  const dados = await chamarApi('POST', '/auth/login', { email, senha: valorDoCampo('senha') });
+  const dados = await chamarApi('POST', caminho, { email, senha: valorDoCampo('senha') });
   if (!dados) return;
 
   token = dados.token;
   sessionStorage.setItem('token', token);
   sessionStorage.setItem('email', email);
-  mostrarMensagem('Login feito!');
+  mostrarMensagem(textoDeSucesso);
   mostrarApp();
+}
+
+document.getElementById('form-login').addEventListener('submit', (evento) => {
+  evento.preventDefault();
+  entrar('/auth/login', 'Login feito!');
+});
+
+document.getElementById('botao-cadastrar').addEventListener('click', () => {
+  entrar('/auth/cadastro', 'Conta criada!');
 });
 
 function sair() {
