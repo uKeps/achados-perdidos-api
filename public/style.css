@@ -1,71 +1,285 @@
+:root {
+  --fundo: #f2f1ec;
+  --branco: #ffffff;
+  --texto: #1a1a1a;
+  --cinza: #6b6b6b;
+  --borda: #e2e0d8;
+  --amarelo: #ffd400;
+  --verde: #1f8a4c;
+  --vermelho: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  max-width: 700px;
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* Faixa preta do topo com a logo */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px max(16px, calc((100% - 1040px) / 2));
+  background: #111;
+  color: #fff;
+  border-bottom: 6px solid var(--amarelo);
+}
+
+.topo img {
+  border-radius: 6px;
+}
+
+.topo p {
+  margin: 0;
+  font-size: 15px;
+  color: #ddd;
+}
+
+#tela-app,
+#mensagem {
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 16px;
-  background: #f4f4f4;
+  padding: 0 16px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 28px 0 12px;
+}
+
+/* Mensagem de sucesso ou erro, como uma faixa */
+#mensagem:empty {
+  display: none;
+}
+
+#mensagem {
+  margin-top: 16px;
+}
+
+#mensagem.sucesso,
+#mensagem.erro {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#mensagem.sucesso {
+  background: #dff3e6;
+  color: var(--verde);
+}
+
+#mensagem.erro {
+  background: #fbe3e0;
+  color: var(--vermelho);
+}
+
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 4px 20px 20px;
+}
+
+.login {
+  max-width: 400px;
+  margin: 48px auto 0;
+}
+
+@media (max-width: 440px) {
+  .login {
+    margin: 24px 16px 0;
+  }
+}
+
+.dica {
+  color: var(--cinza);
+  font-size: 14px;
+  margin-top: -4px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 input,
 select,
 button {
-  padding: 8px;
+  font: inherit;
   font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--branco);
+  color: var(--texto);
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--amarelo);
+  outline-offset: 1px;
 }
 
 button {
   cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #f6f5f0;
+}
+
+button.principal {
+  background: var(--texto);
+  color: #fff;
+  border-color: var(--texto);
+}
+
+button.principal:hover {
+  background: #333;
+}
+
+/* Barra de quem está logado */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+/* Formulário à esquerda, itens à direita */
+.colunas {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.colunas aside {
+  position: sticky;
+  top: 16px;
+  margin-top: 16px;
+}
+
+.titulo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
 }
 
 .card {
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 12px;
-  margin: 8px 0;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.grade .card {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card p {
+  margin: 4px 0;
+  color: var(--cinza);
+  font-size: 14px;
 }
 
 .card input {
   width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 8px;
+  margin: 8px 0 0;
 }
 
-.card h3 {
-  margin: 0 0 8px;
+.card button {
+  margin: 8px 6px 0 0;
+  font-size: 14px;
+  padding: 8px 10px;
+}
+
+/* Primeiro botão do card é a ação principal (É meu! / Aprovar) */
+.card button:first-of-type {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+}
+
+/* Último botão é a ação perigosa (Apagar / Recusar) */
+.card button:last-of-type {
+  color: var(--vermelho);
 }
 
 .status {
-  font-size: 13px;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: #ddd;
+  flex: none;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eee;
+  color: var(--texto);
 }
 
 .aberto,
 .pendente {
-  background: #fff3c4;
+  background: #fff3b0;
 }
 
 .devolvido,
 .aprovada {
-  background: #c8f0c8;
+  background: #d6f0de;
+  color: var(--verde);
 }
 
 .recusada {
-  background: #f5c6c6;
+  background: #f8d9d5;
+  color: var(--vermelho);
 }
 
-.sucesso {
-  color: green;
+.destaque {
+  margin-top: 20px;
+  border-color: var(--amarelo);
+  border-width: 2px;
 }
 
-.erro {
-  color: red;
+@media (max-width: 760px) {
+  .colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .colunas aside {
+    position: static;
+  }
+
+  .topo p {
+    display: none;
+  }
 }

@@ -40,6 +40,7 @@ Nenhuma no momento.
 
 <!-- Últimos ~10, mais novo primeiro, cada um com seu PR/commit. Os antigos: apagar; o git guarda. -->
 
+- 2026-12-03 — Tela nova (faixa preta com a logo, cadastro à esquerda e itens em cards à direita) no ar na VPS junto com o cadastro — branch `tela-mais-bonita`
 - 2026-12-03 — Cadastro de usuário: `POST /auth/cadastro` (cria a conta no Firebase, igual ao projeto do professor) e botão "Criar conta" na tela
 - 2026-12-03 — D5 resolvido: `encontrado_em` sai como `2026-11-29` (`encontrado_em::text` no model)
 - 2026-12-02 — API no ar na VPS (`/opt/achados`, docker compose com Postgres próprio, HTTPS pelo Traefik): https://achados.planeit.app (reserva: https://achados.187.41.127.225.sslip.io)
