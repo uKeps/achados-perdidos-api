@@ -5,7 +5,8 @@ import { validarItem } from '../middlewares/validacoes.js';
 
 export const itemRoutes = Router();
 
-// Ordem: primeiro os middlewares (permissão, validação), por último o controller.
+// >> ROTAS: cada rota é uma fila. Primeiro os middlewares (permissão, validação),
+// por último o controller.
 itemRoutes.get('/', itemController.listar);
 itemRoutes.get('/:id', itemController.buscar);
 itemRoutes.post('/', validarItem, itemController.criar);

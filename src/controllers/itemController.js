@@ -16,6 +16,7 @@ export async function buscar(req, res) {
   res.json(item);
 }
 
+// >> CONTROLLER: chega aqui já validado, então só repassa pro model e responde 201.
 export async function criar(req, res) {
   const item = await itemModel.criar(req.body, req.usuario.uid);
   res.status(201).json(item);

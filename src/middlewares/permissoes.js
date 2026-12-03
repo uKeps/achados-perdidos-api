@@ -8,6 +8,7 @@ export async function exigirDonoOuAdmin(req, res, next) {
   if (!item) {
     return res.status(404).json({ erro: 'Item não encontrado' });
   }
+  // >> PERMISSÃO: editar e apagar só quem achou ou admin. O resto toma 403.
   if (item.dono_uid !== req.usuario.uid && !req.usuario.admin) {
     return res.status(403).json({ erro: 'Só quem achou o item ou um admin pode fazer isso' });
   }
@@ -20,6 +21,7 @@ export async function exigirDonoDoItem(req, res, next) {
   if (!item) {
     return res.status(404).json({ erro: 'Item não encontrado' });
   }
+  // >> DETALHE SECRETO: só quem achou passa daqui, porque a próxima etapa mostra o segredo.
   if (item.dono_uid !== req.usuario.uid) {
     return res.status(403).json({ erro: 'Só quem achou o item pode fazer isso' });
   }
@@ -32,6 +34,7 @@ export async function podeReivindicar(req, res, next) {
   if (!item) {
     return res.status(404).json({ erro: 'Item não encontrado' });
   }
+  // >> PERMISSÃO: quem achou não reivindica o próprio item, e item devolvido não aceita mais.
   if (item.dono_uid === req.usuario.uid) {
     return res.status(403).json({ erro: 'Você não pode reivindicar um item que você achou' });
   }
@@ -47,6 +50,7 @@ export async function podeDecidir(req, res, next) {
   if (!reivindicacao) {
     return res.status(404).json({ erro: 'Reivindicação não encontrada' });
   }
+  // >> PERMISSÃO: só quem achou aprova ou recusa, e só se ainda tá pendente.
   if (reivindicacao.dono_uid !== req.usuario.uid) {
     return res.status(403).json({ erro: 'Só quem achou o item pode decidir' });
   }
