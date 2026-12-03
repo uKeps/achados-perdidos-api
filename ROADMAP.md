@@ -41,6 +41,7 @@ Nenhuma no momento.
 
 <!-- Últimos ~10, mais novo primeiro, cada um com seu PR/commit. Os antigos: apagar; o git guarda. -->
 
+- 2026-12-02 — API no ar na VPS (`/opt/achados`, docker compose com Postgres próprio, HTTPS pelo Traefik): https://achados.187.41.127.225.sslip.io, e `achados.planeit.app` assim que o DNS existir
 - 2026-12-02 — Reivindicação ganhou o campo `contato` (opcional), para quem achou conseguir falar com o dono
 - 2026-12-01 — Alinhado ao projeto da aula: login pelo SDK `firebase`, JWT com `jose` e CORS liberado (`cors`)
 - 2026-12-01 — Login simplificado: `POST /auth/login` recebe email e senha e a API confere no Firebase
