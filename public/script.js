@@ -54,7 +54,7 @@ function escapar(texto) {
   return div.innerHTML;
 }
 
-// O banco devolve a data como 2026-12-01T03:00:00.000Z. Aqui vira 01/12/2026.
+// A API devolve a data como 2026-12-01. Aqui vira 01/12/2026.
 function formatarData(data) {
   return data.slice(0, 10).split('-').reverse().join('/');
 }
